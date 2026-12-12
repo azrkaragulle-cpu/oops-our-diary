@@ -237,9 +237,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 <section id="yedek"><div class="band"><h2>Yedek ve yayın</h2></div><div class="form"><input id="tok" type="password" placeholder="GitHub anahtarı (bir kez gir)" aria-label="GitHub anahtarı" autocomplete="off"><button class="btn" id="pub">Siteye yayınla</button><div class="meta" id="pubm"></div><button class="btn soft" id="exp">veri.js indir (yedek)</button><textarea id="expt" rows="4" readonly aria-label="veri.js içeriği" placeholder="İndirme çalışmazsa içerik burada çıkar, kopyalayıp veri.js olarak kaydet."></textarea><button class="btn soft" id="dbk">Blog yedeğini indir</button><label class="btn soft" style="justify-self:start">Blog yedeğini yükle<input type="file" id="dre" accept=".json" hidden></label></div></section>
 <section id="menu"><div class="mnu" id="mnu"></div></section>
 </main>
-<footer id="ft"></footer>
+<footer id="foot"></footer>
 <div class="bar" id="bar"></div>
-<script src="veri.js"></script>
+<script>document.write('<script src="veri.js?v='+Math.floor(Date.now()/30000)+'"><\/script>')</script>
 <script>
 const OWNER=(()=>{try{return localStorage.getItem("oe_admin")==="1"}catch(e){return false}})();
 if(OWNER)document.body.classList.add("owner");
@@ -306,7 +306,7 @@ $("exp").onclick=()=>{const t=siteData();$("expt").value=t;const a=document.crea
 $("dbk").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(diary.map(e=>({...e,v:[]})))],{type:"application/json"}));a.download="gunluk-yedek.json";a.click()};
 $("dre").onchange=async e=>{try{diary=JSON.parse(await e.target.files[0].text());save();ents()}catch(x){}};
 $("mnu").innerHTML=V.filter(x=>!x[2]).map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join("");
-$("ft").textContent=OWNER?"Oops, Our Diary · A. Karagülle":"Oops, Our Diary · A. Karagülle";
+$("foot").textContent=OWNER?"Oops, Our Diary · A. Karagülle":"Oops, Our Diary · A. Karagülle";
 $("emb").textContent=OWNER?"🔓":"🔒";
 $("emb").onclick=()=>{if(OWNER){try{localStorage.removeItem("oe_admin")}catch(e){}location.reload();return}$("pw").hidden=!$("pw").hidden;if(!$("pw").hidden)$("pwi").focus()};
 const go=()=>{if($("pwi").value.replace(/\s/g,"")==="48"){try{localStorage.setItem("oe_admin","1")}catch(e){}location.reload()}else $("pwm").textContent="Şifre yanlış."};

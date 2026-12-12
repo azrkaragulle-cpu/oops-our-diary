@@ -234,7 +234,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
     <div id="est"></div>
     <button class="btn" id="fb">Kartı ekle</button><button class="btn soft" id="fx" type="button" style="display:none">Vazgeç</button><div class="meta" id="fm"></div>
   </form></section>
-<section id="yedek"><div class="band"><h2>Yedek ve yayın</h2></div><div class="form"><input id="tok" type="password" placeholder="GitHub anahtarı (bir kez gir)" aria-label="GitHub anahtarı" autocomplete="off"><button class="btn" id="pub">Siteye yayınla</button><div class="meta" id="pubm"></div><button class="btn soft" id="exp">veri.js indir (yedek)</button><textarea id="expt" rows="4" readonly aria-label="veri.js içeriği" placeholder="İndirme çalışmazsa içerik burada çıkar, kopyalayıp veri.js olarak kaydet."></textarea><button class="btn soft" id="dbk">Blog yedeğini indir</button><label class="btn soft" style="justify-self:start">Blog yedeğini yükle<input type="file" id="dre" accept=".json" hidden></label></div></section>
+<section id="yedek"><div class="band"><h2>Yedek ve yayın</h2></div><div class="form"><input id="tok" type="password" placeholder="GitHub anahtarı (bir kez gir)" aria-label="GitHub anahtarı" autocomplete="off"><button class="btn" id="pub">Siteye yayınla</button><div class="meta" id="pubm"></div><button class="btn soft" id="pull">Yayındaki veriyi bu tarayıcıya yükle</button><div class="meta" id="pullm">Başka tarayıcıda yayınladığını burada görmek için kullan. Bu tarayıcıdaki yayınlanmamış değişiklikler silinir.</div><button class="btn soft" id="exp">veri.js indir (yedek)</button><textarea id="expt" rows="4" readonly aria-label="veri.js içeriği" placeholder="İndirme çalışmazsa içerik burada çıkar, kopyalayıp veri.js olarak kaydet."></textarea><button class="btn soft" id="dbk">Blog yedeğini indir</button><label class="btn soft" style="justify-self:start">Blog yedeğini yükle<input type="file" id="dre" accept=".json" hidden></label></div></section>
 <section id="menu"><div class="mnu" id="mnu"></div></section>
 </main>
 <footer id="foot"></footer>
@@ -263,8 +263,8 @@ const $=i=>document.getElementById(i),st=n=>{n=+n||0;let h="";for(let i=1;i<=5;i
 let U={ph:[],ls:[],log:[]};
 const SD=typeof SITE_DATA!=="undefined"?SITE_DATA:null;
 if(SD){diary=SD.blog||diary;D.kitap=SD.kitap||D.kitap;D.film=SD.film||D.film;W=SD.W||W;Q=SD.Q||Q;U=SD.U||U}
-if(OWNER){try{const L=JSON.parse(localStorage.getItem("okurevi")||"null");if(L){D.kitap=L.kitap;D.film=L.film;W=L.W;Q=L.Q;diary=L.diary||diary;U=L.U||U}}catch(e){}}
-function save(){if(!OWNER)return;try{localStorage.setItem("okurevi",JSON.stringify({kitap:D.kitap,film:D.film,W,Q,U,diary:diary.map(e=>({...e,v:[]}))}))}catch(e){$("fm").textContent="Kayıt alanı doldu. Yedek sayfasından indir."}}
+if(OWNER){try{const L=JSON.parse(localStorage.getItem("okurevi")||"null");if(L&&!(SD&&SD.T>(L.t||0))){D.kitap=L.kitap;D.film=L.film;W=L.W;Q=L.Q;diary=L.diary||diary;U=L.U||U}}catch(e){}}
+function save(){if(!OWNER)return;try{localStorage.setItem("okurevi",JSON.stringify({t:Date.now(),kitap:D.kitap,film:D.film,W,Q,U,diary:diary.map(e=>({...e,v:[]}))}))}catch(e){$("fm").textContent="Kayıt alanı doldu. Yedek sayfasından indir."}}
 function del(k,i){D[k].splice(i,1);save();lst(k);home()}
 function img(f,max,t){return new Promise(r=>{const m=new Image();m.onload=()=>{const k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*k;c.height=m.height*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);r(c.toDataURL(t,.82))};m.src=URL.createObjectURL(f)})}
 function cv(o,k){const b=o.img?`background:url(${o.img}) center/cover`:`background:linear-gradient(160deg,${o.c[0]},${o.c[1]})`;return `<div class="cover" style="${b}">${o.img?"":(k?`<small>${k=="kitap"?"KİTAP":"FİLM"}</small>`:"")+esc(o.t)}</div>`}
@@ -275,10 +275,10 @@ $("c"+k[0]).innerHTML=gs.map(g=>`<button class="chip${g==f.g?" on":""}" onclick=
 const q=f.q.toLowerCase();let r=c.map((o,i)=>[o,i]).filter(([o])=>(f.g=="Tümü"||o.g==f.g)&&(!f.l||o.l)&&(o.t+o.a).toLowerCase().includes(q));
 if(f.o=="s")r.sort((a,b)=>av(b[0])-av(a[0]));if(f.o=="a")r.sort((a,b)=>a[0].t.localeCompare(b[0].t,"tr"));
 $("g"+k[0]).innerHTML=r.length?r.map(([o,i])=>card(k,o,i)).join(""):'<p class="meta">Eşleşen kart yok. Aramayı ya da kategoriyi değiştir.</p>'}
-function home(){const k=D.kitap.reduce((a,b)=>av(b)>av(a)?b:a),f=D.film.reduce((a,b)=>av(b)>av(a)?b:a);
-const mini=o=>`<div style="display:flex;gap:12px"><div style="width:64px;height:92px;border-radius:8px;flex:none;${o.img?`background:url(${o.img}) center/cover`:`background:linear-gradient(160deg,${o.c[0]},${o.c[1]})`}"></div><div><b>${esc(o.t)}</b><div class="meta">${esc(o.a)}</div><div class="stars">${rt(o)}</div></div></div>`;
+function home(){const k=D.kitap.reduce((a,b)=>!a||av(b)>av(a)?b:a,null),f=D.film.reduce((a,b)=>!a||av(b)>av(a)?b:a,null);
+const mini=o=>!o?'<span class="meta">Henüz yok.</span>':`<div style="display:flex;gap:12px"><div style="width:64px;height:92px;border-radius:8px;flex:none;${o.img?`background:url(${o.img}) center/cover`:`background:linear-gradient(160deg,${o.c[0]},${o.c[1]})`}"></div><div><b>${esc(o.t)}</b><div class="meta">${esc(o.a)}</div><div class="stars">${rt(o)}</div></div></div>`;
 $("fk").innerHTML=mini(k);$("ff").innerHTML=mini(f);
-$("son").innerHTML=[["kitap",D.kitap.length-1],["film",D.film.length-1],["kitap",0],["film",0]].map(([t,i])=>card(t,D[t][i],i)).join("");
+$("son").innerHTML=[["kitap",D.kitap.length-1],["film",D.film.length-1],["kitap",0],["film",0]].filter(([t,i])=>D[t][i]).map(([t,i])=>card(t,D[t][i],i)).join("");
 $("sonb").innerHTML=vis().slice(0,2).map(i=>{const e=diary[i];return `<div class="card"><h3 style="color:var(--g)">${esc(e.ti||"Başlıksız")} ${e.m}</h3><div class="meta">${e.d} Aralık 2026</div><p class="meta" style="margin:8px 0">${esc(e.x.slice(0,110))}…</p><a class="btn soft" href="#blog-${i}">Yazıyı oku</a></div>`}).join("")||'<p class="meta">Henüz yazı yok.</p>';
 const n=D.kitap.length,g=+$("goal").value||1;$("gtxt").textContent=OWNER?"":g;$("pg").style.width=Math.min(100,n/g*100)+"%";$("pt").textContent=n+" / "+g+" kitap"}
 $("goal").oninput=home;
@@ -407,7 +407,7 @@ let y=t.getFullYear(),m=t.getMonth();const key=()=>y+"-"+String(m+1).padStart(2,
 const strip=Array.from({length:14},(_,i)=>{const x=new Date(t);x.setDate(t.getDate()-13+i);const on=S.has(f(x));return `<span class="dot${on?" on":""}">${on?"♥":x.getDate()}</span>`}).join("");
 $("seri").innerHTML=`<h3 style="color:var(--f)">Okuma ve izleme serisi</h3><div class="tiles" style="margin:10px 0"><div class="tile"><b>${run}</b>günlük seri</div><div class="tile"><b>${mr}</b>aylık seri</div></div><div class="strip">${strip}</div><button class="btn sm own" style="margin-top:10px" onclick="logToday()">${S.has(f(t))?"Bugünü geri al":"Bugün okudum / izledim"}</button>`}
 function logToday(){U.log=U.log||[];const k=new Date().toLocaleDateString("sv-SE"),i=U.log.indexOf(k);i<0?U.log.push(k):U.log.splice(i,1);save();seri()}
-function siteData(){const g=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};return "const SITE_DATA="+JSON.stringify({kitap:D.kitap,film:D.film,W,Q,U,S:g("oe_start"),P:g("oe_photo"),blog:diary.filter(e=>!e.p).map(e=>({...e,v:[]}))})+";"}
+function siteData(){const g=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};return "const SITE_DATA="+JSON.stringify({T:Date.now(),kitap:D.kitap,film:D.film,W,Q,U,S:g("oe_start"),P:g("oe_photo"),blog:diary.filter(e=>!e.p).map(e=>({...e,v:[]}))})+";"}
 async function pub(){const m=$("pubm");let tk=$("tok").value.trim();try{tk=tk||localStorage.getItem("oe_tok")||""}catch(e){}
 if(!tk){m.textContent="Önce GitHub anahtarını yapıştır.";return}
 try{localStorage.setItem("oe_tok",tk)}catch(e){}
@@ -416,8 +416,10 @@ try{const api="https://api.github.com/repos/azrkaragulle-cpu/oops-our-diary/cont
 const r=await fetch(api,{headers:h});let sha;if(r.ok)sha=(await r.json()).sha;else if(r.status!=404){m.textContent="Anahtar kabul edilmedi ("+r.status+").";return}
 const u=new TextEncoder().encode(siteData());let b="";for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
 const p=await fetch(api,{method:"PUT",headers:h,body:JSON.stringify({message:"İçerik güncellendi",content:btoa(b),sha})});
-m.textContent=p.ok?"Yayınlandı. Site 1-2 dakika içinde güncellenir.":"Yayınlanamadı ("+p.status+"). Anahtarın izinlerini kontrol et."}catch(e){m.textContent="Bağlantı hatası."}}
+if(p.ok)save();m.textContent=p.ok?"Yayınlandı. Site 1-2 dakika içinde güncellenir.":"Yayınlanamadı ("+p.status+"). Anahtarın izinlerini kontrol et."}catch(e){m.textContent="Bağlantı hatası."}}
 $("pub").onclick=pub;
+$("pull").onclick=()=>{const m=$("pullm");if(!SD){m.textContent="Yayında henüz veri.js yok ya da yüklenemedi. Sayfayı yenileyip tekrar dene.";return}
+D.kitap=SD.kitap||[];D.film=SD.film||[];W=SD.W||[];Q=SD.Q||[];diary=SD.blog||[];U=SD.U||U;save();lst("kitap");lst("film");wish();alin();ents();home();m.textContent="Yayındaki veri bu tarayıcıya yüklendi."};
 const av=o=>o.s2?(o.s+o.s2)/2:o.s,mavg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1).replace(".",","):"–";
 const rt=o=>`<div class="r2l"><small>Azra</small>${st(o.s)}</div><div class="r2l"><small>İbrahim</small>${o.s2?st(o.s2):'<span class="meta">–</span>'}</div>`;
 const ro=(v,p="")=>[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(n=>`<option value="${n}"${n==v?" selected":""}>${p}${String(n).replace(".",",")}</option>`).join("");

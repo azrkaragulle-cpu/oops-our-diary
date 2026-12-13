@@ -20,7 +20,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height
 header{position:relative;text-align:center;padding:24px 16px 4px}
 header h1{font:700 clamp(38px,7vw,58px)/1.1 "Dancing Script",Fraunces,cursive;color:var(--b)}
 header p{margin:2px 0 8px;color:var(--mute);font-style:italic}
-#emb{position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;opacity:.75;padding:0}
+#emb{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;opacity:.75;padding:0}
 #pw{position:absolute;top:46px;right:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;width:170px;z-index:6;text-align:left}#pw[hidden]{display:none}
 nav{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding:12px}
 nav a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
@@ -157,7 +157,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 .us input[type=date]{margin-top:6px;width:auto}
 
 /* --- Fotoğraf duvarı ve ikimizin listesi --- */
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 22px;align-items:start;padding:24px 8px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 28px;align-items:start;padding:24px 8px}
+@media (max-width:640px){.wall{grid-template-columns:repeat(2,1fr);gap:34px 18px}}
 .pl{margin:0;position:relative;background:#fff;padding:10px 10px 8px;box-shadow:0 6px 16px rgba(59,53,48,.22);transform:rotate(-2deg);cursor:zoom-in;transition:transform .3s,box-shadow .3s}
 .pl:nth-child(even){transform:rotate(2.2deg)}.pl:nth-child(3n){transform:rotate(-.8deg)}
 .pl:hover{transform:rotate(0) scale(1.04);z-index:2;box-shadow:0 14px 28px rgba(59,53,48,.3)}
@@ -308,7 +309,7 @@ $("dre").onchange=async e=>{try{diary=JSON.parse(await e.target.files[0].text())
 $("mnu").innerHTML=V.filter(x=>!x[2]).map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join("");
 $("ft").textContent=OWNER?"Oops, Our Diary · A. Karagülle":"Oops, Our Diary · A. Karagülle";
 $("emb").textContent=OWNER?"🔓":"🔒";
-$("emb").onclick=()=>{if(OWNER){try{localStorage.removeItem("oe_admin")}catch(e){}location.reload();return}$("pw").hidden=!$("pw").hidden;if(!$("pw").hidden)$("pwi").focus()};
+$("emb").onclick=()=>{if(OWNER){try{localStorage.removeItem("oe_admin")}catch(e){}location.reload();return}scrollTo(0,0);$("pw").hidden=!$("pw").hidden;if(!$("pw").hidden)$("pwi").focus()};
 const go=()=>{if($("pwi").value.replace(/\s/g,"")==="48"){try{localStorage.setItem("oe_admin","1")}catch(e){}location.reload()}else $("pwm").textContent="Şifre yanlış."};
 $("pwb").onclick=go;$("pwi").onkeydown=e=>{if(e.key==="Enter")go()};
 const MO=["😊","🥰","😴","😢","🤩"];let mood="😊",tagF="";

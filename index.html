@@ -205,7 +205,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 .entry:nth-child(4n+1)::after{content:"🌷";opacity:1}
 .entry:nth-child(4n+2)::after{content:"☕";opacity:.9}
 .entry p{font:500 19px/1.5 Caveat,cursive;color:#4a3f36}
-.studio .paper,.paper.fx{width:min(100%,340px);margin-left:auto;margin-right:auto}
+.studio .paper,.paper.fx{width:100%;max-width:760px;margin-left:auto;margin-right:auto;min-width:0}
+.studio{width:100%;max-width:100%;min-width:0}
+#dst{width:100%;max-width:100%;min-width:0}
+@media(max-width:680px){.studio .paper,.paper.fx{max-width:100%}}
 @media(min-width:760px){.pv .paper.fx{zoom:1.3}}
 .cal h3{display:flex;align-items:center;justify-content:space-between}.cal h3 button{border:0;background:var(--accs);color:var(--acc);border-radius:50%;width:28px;height:28px;font-size:18px;line-height:1;cursor:pointer}#cmt{text-transform:capitalize}
 .bgi{position:relative;display:inline-block}.bgi b{position:absolute;top:-4px;right:-4px;background:var(--accs);color:var(--acc);border-radius:50%;width:20px;height:20px;font-size:14px;line-height:20px;text-align:center;cursor:pointer}.pk button img{width:48px;height:48px;object-fit:contain;pointer-events:none}

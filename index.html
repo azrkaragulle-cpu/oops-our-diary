@@ -304,7 +304,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 </main>
 <footer id="foot"></footer>
 <div class="bar" id="bar"></div>
-<script src="veri.js"></script>
+
 <script>
 const OWNER=(()=>{try{return localStorage.getItem("oe_admin")==="1"}catch(e){return false}})();
 if(OWNER)document.body.classList.add("owner");
@@ -312,10 +312,56 @@ const VA=[["ana","Ana sayfa","🏠"],["kitap","Kitaplar","📖"],["film","Filmle
 const V=VA.filter(x=>OWNER||!x[3]);
 const D={kitap:[
 {t:"Kırmızı Saçlı Kadın",a:"Orhan Pamuk",g:"Roman",y:2016,s:5,c:["#C97B63","#8E4A3C"],dt:"2026-12-02",p:"272 sayfa",qt:"Hikâyeler, insanın kendini anlatma biçimidir.",r:"Baba–oğul ilişkisini ve kuyu kazma işini bir masalın tadıyla anlatıyor. Sonu beni bir süre sessiz bıraktı.\nKuyu kazma sahneleri bana bir işi öğrenmenin aslında bir hayatı öğrenmek olduğunu hissettirdi. (Bu uzun yorum örnektir, kendi yazın buraya gelecek.)\nSon bölümde [[her şeyin tersine döndüğü an]] beni gerçekten şaşırttı. Babasızlık ve otorite temasını sevenlere tavsiye ederim."},
-{l:1,t:"Hyunam-dong Kitabevi",a:"Hwang Bo-reum",g:"Roman",y:2022,s:4,c:["#6C9BB8","#3E6784"],p:"320 sayfa",r:"Yorgun bir hayattan kaçıp küçük bir kitapçıya sığınmak… Sakinleştiren, çay eşliğinde okunacak bir kitap."},
+{l:1,t:"Hyunam-dong Kitabevi",a:"Hwang Bo-reum",g:"Roman",y:2022,s:4,c:["#6C9BB8","#3E6784"],p:"320 sayfa",r:"Kitapçı hayali kurduran, sakinliği ve küçük hayat değişimlerini anlatan bir roman. Okurken insanın kendi temposunu sorgulamasına neden oluyor."},
 {t:"Yeraltından Notlar",a:"F. Dostoyevski",g:"Klasik",y:1864,s:5,c:["#7D6B8F","#4A3B5C"],p:"136 sayfa",r:"İnsanın kendi kendiyle kavgası. Rahatsız eden ama bir o kadar da doğru."},
 {t:"Çalıkuşu",a:"R. N. Güntekin",g:"Klasik",y:1922,s:4,c:["#8FA97A","#5C7A4A"],p:"480 sayfa",r:"Feride’nin cesareti ve öğretmenlik yılları. Eskimeyen bir hikâye."},
-{t:"Nutuk",a:"M. K. Atatürk",g:"Tarih",y:1927,s:5,c:["#B34A4A","#7A2E2E"],p:"600 sayfa",r:"Dönemi kendi sesinden okumak çok farklı bir deneyim."}],
+{t:"Nutuk",a:"M. K. Atatürk",g:"Tarih",y:1927,s:5,c:["#B34A4A","#7A2E2E"],p:"600 sayfa",r:"Dönemi kendi sesinden okumak çok farklı bir deneyim. Sadece bir dönemi değil, kararların ve mücadelenin arka planını da anlamak için önemli bir eser."}
+,
+{t:"Tess",a:"Thomas Hardy",g:"Klasik",s:0,c:["#C97B63","#8E4A3C"],r:"Tess'in hikâyesinde en çok insanın kendi hayatı üzerindeki söz hakkının nasıl elinden alınabildiği kaldı aklımda. Dönemin şartları ve insanların acımasız yargıları kitabı bugün bile düşündürücü kılıyor."},
+{t:"Bir Kuzey Macerası",a:"Jack London",g:"Macera",s:0,c:["#6C9BB8","#3E6784"],r:"Jack London'ın doğayı ve hayatta kalma mücadelesini anlatışını seviyorum. Kısa ama insanı soğuğun, yalnızlığın ve mücadelenin içine çeken bir anlatımı var."},
+{t:"İki Şehrin Hikâyesi",a:"Charles Dickens",g:"Klasik",s:0,c:["#8FA97A","#5C7A4A"],r:"Başlangıçta karakterleri ve dönemi takip etmek biraz sabır istiyor ama hikâye ilerledikçe parçalar yerine oturuyor. Fedakârlık ve değişim tarafı kitabın bende en çok kalan kısmı."},
+{t:"Bir Delinin Hatıra Defteri",a:"Nikolay Gogol",g:"Klasik",s:0,c:["#7D6B8F","#4A3B5C"],r:"Gogol, sıradan görünen bir hayatın içindeki yalnızlığı ve insanın gerçeklikle bağının nasıl değişebildiğini çok çarpıcı anlatıyor. Hem tuhaf hem de düşündürücü bir kitap."},
+{t:"Bir Kadının Yaşamından 24 Saat",a:"Stefan Zweig",g:"Klasik",s:0,c:["#D49A6A","#98633D"],r:"Zweig'ın kısa bir zaman dilimine bu kadar yoğun duygu sığdırmasına yine şaşırdım. İnsanların dışarıdan göründüklerinden çok daha karmaşık olabildiğini hatırlatıyor."},
+{t:"Milena'ya Mektuplar",a:"Franz Kafka",g:"Mektup",s:0,c:["#6E8B83","#405D57"],r:"Mektupları okurken Kafka'nın düşünce dünyasına ve iç çatışmalarına yakından bakıyormuşum gibi hissettim. Her sayfası kolay okunmuyor ama samimiyeti ve yoğunluğu etkileyici."},
+{t:"Emma",a:"Jane Austen",g:"Klasik",s:0,c:["#C48C9D","#8D5367"],r:"Emma'nın kendinden emin tavırları ve insanları yanlış okuduğu anlar hikâyeyi keyifli kılıyor. Jane Austen'ın karakterleri gözlemleme biçimini ve ince mizahını seviyorum."},
+{t:"Mai ve Siyah",a:"Halit Ziya Uşaklıgil",g:"Klasik",s:0,c:["#A68D67","#6E5639"],r:"Hayallerle gerçeklerin çarpışmasını anlatan, döneminin ruhunu da hissettiren bir roman. Ahmet Cemil'in beklentileriyle hayatın karşısına çıkardıkları arasındaki mesafe akılda kalıyor."},
+{t:"Korku",a:"Stefan Zweig",g:"Klasik",s:0,c:["#7893B4","#455F80"],r:"Zweig'ın gerilimi büyük olaylardan çok karakterin zihninde kurması etkileyici. Küçük bir sırrın insanın bütün dünyasını nasıl daraltabildiğini iyi anlatıyor."},
+{t:"Othello",a:"William Shakespeare",g:"Tiyatro",s:0,c:["#C97B63","#8E4A3C"],r:"Güven, kıskançlık ve manipülasyonun nasıl yıkıcı sonuçlara dönüşebildiğini gösteren güçlü bir trajedi. Olayların hızla kararması ve karakterlerin zaafları üzerine düşündürüyor."},
+{t:"İnsan Neyle Yaşar?",a:"Lev Tolstoy",g:"Öykü",s:0,c:["#6C9BB8","#3E6784"],r:"Sade anlatımının altında oldukça güçlü sorular var. İyilik, merhamet ve insanın gerçekten neye ihtiyaç duyduğu üzerine düşündüren, kısa ama akılda kalan öyküler."},
+{t:"Bir İdam Mahkûmunun Son Günü",a:"Victor Hugo",g:"Klasik",s:0,c:["#8FA97A","#5C7A4A"],r:"Hugo, okuru yalnızca bir mahkûmun hikâyesiyle değil, adalet ve insanlık üzerine de düşünmeye çağırıyor. Anlatımın ağırlığı kolay geçmiyor; kitabın asıl gücü de burada."},
+{t:"Sokrates'in Savunması",a:"Platon",g:"Felsefe",s:0,c:["#7D6B8F","#4A3B5C"],r:"Sokrates'in düşüncelerinden vazgeçmemesi ve sorgulamayı hayatının merkezine koyması kitabın en güçlü tarafı. Diyalog biçimiyle okunuyor ama üzerinde durdukça daha çok şey düşündürüyor."},
+{t:"Palto",a:"Nikolay Gogol",g:"Klasik",s:0,c:["#D49A6A","#98633D"],r:"Küçük bir memurun hikâyesi üzerinden görünmez kalmayı, sınıf farkını ve insanların birbirine davranışını anlatıyor. Basit görünen olayın bıraktığı etki oldukça büyük."},
+{t:"Burun",a:"Nikolay Gogol",g:"Klasik",s:0,c:["#6E8B83","#405D57"],r:"Gogol'un absürt mizahı burada iyice öne çıkıyor. Bir burun üzerinden toplumdaki statü takıntısını ve insanların dış görünüşe verdiği önemi alaycı bir dille anlatması çok özgün."},
+{t:"Romeo ve Juliet",a:"William Shakespeare",g:"Tiyatro",s:0,c:["#C48C9D","#8D5367"],r:"Aşkın yanında ailelerin çatışmasını ve acele kararların sonuçlarını da anlatan bir trajedi. Hikâyenin sonunu bilsen bile karakterlerin çaresizliği etkisini kaybetmiyor."},
+{t:"Eylül",a:"Mehmet Rauf",g:"Klasik",s:0,c:["#A68D67","#6E5639"],r:"Duyguların açıkça söylenmediği, sessizliklerin ve iç konuşmaların çok şey anlattığı bir roman. Türk edebiyatında psikolojik çözümlemeleriyle ayrı bir yerde duruyor."},
+{t:"Mürebbiye",a:"Hüseyin Rahmi Gürpınar",g:"Klasik",s:0,c:["#7893B4","#455F80"],r:"Hüseyin Rahmi'nin toplumsal ikiyüzlülüğü mizahla ele almasını seviyorum. İnsanların dışarıya gösterdikleriyle gerçek davranışları arasındaki farkı eğlenceli ama eleştirel biçimde anlatıyor."},
+{t:"İntibah",a:"Namık Kemal",g:"Klasik",s:0,c:["#C97B63","#8E4A3C"],r:"Yanlış seçimlerin ve tutkuların insanın hayatını nasıl değiştirebildiğini anlatan, döneminin izlerini taşıyan bir roman. Karakterlerin kararları üzerine düşünmeden edemiyor insan."},
+{t:"Değirmen",a:"Sabahattin Ali",g:"Öykü",s:0,c:["#6C9BB8","#3E6784"],r:"Sabahattin Ali'nin insanın iç dünyasını ve toplumun kıyısında kalan hayatları anlatışını seviyorum. Öyküler kısa olsa da duygusu kolay kolay bitmiyor."},
+{t:"Sergüzeşt",a:"Samipaşazade Sezai",g:"Klasik",s:0,c:["#8FA97A","#5C7A4A"],r:"Esaret meselesini bir insanın hayatı üzerinden anlatarak okuru dönemin adaletsizliğiyle yüzleştiriyor. Dilinin dönemsel havasına alışınca hikâyenin duygusu daha çok öne çıkıyor."},
+{t:"Sırça Köşk",a:"Sabahattin Ali",g:"Öykü",s:0,c:["#7D6B8F","#4A3B5C"],r:"Öykülerdeki toplumsal eleştiri oldukça net ama anlatım didaktikleşmiyor. Bazı hikâyelerin bugünle kurduğu bağ insanı ayrıca düşündürüyor."},
+{t:"Siyah Gözler",a:"Cemil Süleyman",g:"Klasik",s:0,c:["#D49A6A","#98633D"],r:"Duyguların ve takıntıların insanı nasıl dar bir alana sıkıştırabildiğini anlatan, psikolojik yönü ağır basan bir roman. Döneminin anlatımını merak edenler için de ilgi çekici."},
+{t:"Aslında Herkes Haklı",a:"Ali Lidar",g:"Çağdaş",s:0,c:["#6E8B83","#405D57"],r:"Ali Lidar'ın gündelik hayattan yakaladığı ayrıntıları samimi bir dille anlatmasını seviyorum. Okurken bazı cümlelerde durup kendi düşüncelerini de tartıyorsun."},
+{t:"Yolun Başı",a:"Ali Lidar",g:"Çağdaş",s:0,c:["#C48C9D","#8D5367"],r:"İnsanın kendine, geçmişine ve yürüdüğü yola dönüp bakmasını sağlayan bir kitap. Dili gösterişsiz; etkisini de biraz bu doğallıktan alıyor."},
+{t:"Z Raporu",a:"Ali Lidar",g:"Çağdaş",s:0,c:["#A68D67","#6E5639"],r:"Kısa metinlerinde gündelik hayatın içinden duygulara ve düşüncelere dokunuyor. Her bölüm aynı etkiyi bırakmasa da kendine has bir sesi var."},
+{t:"Safahat",a:"Mehmet Akif Ersoy",g:"Şiir",s:0,c:["#7893B4","#455F80"],r:"Toplumsal meseleleri, inancı ve dönemin insanını şiirle bir araya getiren kapsamlı bir eser. Bazı bölümleri üzerinde durarak okumak gerekiyor; tarihî ve edebî arka planı da önemli."},
+{t:"Kardeşimin Hikâyesi",a:"Zülfü Livaneli",g:"Roman",s:0,c:["#C97B63","#8E4A3C"],r:"Merak duygusunu diri tutan kurgusunun yanında insanın yalnızlığı ve geçmişiyle ilişkisi üzerine de düşündürüyor. Hikâyenin ilerleyişi okuru sonuna kadar taşıyor."},
+{t:"Balıkçı ve Oğlu",a:"Zülfü Livaneli",g:"Roman",s:0,c:["#6C9BB8","#3E6784"],r:"Küçük bir ailenin hikâyesinden daha geniş toplumsal meselelere uzanıyor. Sade anlatımıyla göç, dayanışma ve insanlık üzerine düşündürüyor."},
+{t:"Canım Aliye, Ruhum Filiz",a:"Sabahattin Ali",g:"Mektup",s:0,c:["#8FA97A","#5C7A4A"],r:"Sabahattin Ali'nin mektupları, onu yalnızca yazar olarak değil, eş ve baba olarak da tanımayı sağlıyor. Dönemin koşullarına rağmen mektuplardaki yakınlık ve içtenlik çok kıymetli."},
+{t:"Kuyucaklı Yusuf",a:"Sabahattin Ali",g:"Roman",s:0,c:["#7D6B8F","#4A3B5C"],r:"Yusuf'un adaletsizlik karşısındaki yalnızlığı ve çevresiyle kurduğu mesafe romanın en güçlü tarafı. Sabahattin Ali'nin toplumsal düzeni karakterlerin hayatı üzerinden anlatmasını seviyorum."},
+{t:"Kürk Mantolu Madonna",a:"Sabahattin Ali",g:"Roman",s:0,c:["#D49A6A","#98633D"],r:"İlk bakışta sakin ilerleyen hikâye, Raif Efendi'yi tanıdıkça bambaşka bir derinlik kazanıyor. İnsanların içinde taşıdıkları hayatı çoğu zaman dışarıdan anlayamadığımızı hatırlatıyor."},
+{t:"72. Koğuş",a:"Orhan Kemal",g:"Tiyatro",s:0,c:["#6E8B83","#405D57"],r:"Orhan Kemal, yoksulluğu ve insan onurunu büyük laflara başvurmadan anlatıyor. Koğuşta yaşananlar, şartların insan ilişkilerini nasıl değiştirdiğini gösteriyor."},
+{t:"Bir Filiz Vardı",a:"Orhan Kemal",g:"Roman",s:0,c:["#C48C9D","#8D5367"],r:"Orhan Kemal'in sıradan insanların hayatındaki çıkış arayışlarını anlatmasını seviyorum. Filiz'in hikâyesi üzerinden dönemin sosyal koşulları ve hayata tutunma çabası öne çıkıyor."},
+{t:"Yalancı Dünya",a:"Orhan Kemal",g:"Roman",s:0,c:["#A68D67","#6E5639"],r:"İnsanların umutlarıyla gerçek hayatın sertliği arasındaki farkı anlatan bir Orhan Kemal romanı. Karakterlerin gündelik mücadeleleri hikâyeyi sahici kılıyor."},
+{t:"Kötü Yol",a:"Orhan Kemal",g:"Roman",s:0,c:["#7893B4","#455F80"],r:"Şöhret ve kolay hayat hayalinin arkasındaki sömürüyü ve hayal kırıklığını gösteriyor. Orhan Kemal'in insanı yargılamadan, koşullarıyla birlikte anlatan tavrı burada da hissediliyor."},
+{t:"Vukuat Var",a:"Orhan Kemal",g:"Roman",s:0,c:["#C97B63","#8E4A3C"],r:"Bir mahalle ve aile çevresindeki olaylardan yola çıkarak toplumsal değişimi, geçim sıkıntısını ve ilişkileri anlatıyor. Kalabalık karakter dünyası romanın gerçeklik hissini güçlendiriyor."},
+{t:"Önce Ekmek",a:"Orhan Kemal",g:"Öykü",s:0,c:["#6C9BB8","#3E6784"],r:"Geçim derdi ve emek mücadelesi öykülerin merkezinde. Orhan Kemal'in en güçlü yanlarından biri, büyük meseleleri küçük hayatların içinden gösterebilmesi."},
+{t:"Sokaklardan Bir Kız",a:"Orhan Kemal",g:"Roman",s:0,c:["#8FA97A","#5C7A4A"],r:"Toplumun kenarına itilmiş bir genç kızın hayatı üzerinden yoksulluğu ve fırsat eşitsizliğini anlatıyor. Kolay yargılara kaçmadan karakterin koşullarını göstermesi önemli."},
+{t:"Acımak",a:"Reşat Nuri Güntekin",g:"Roman",s:0,c:["#7D6B8F","#4A3B5C"],r:"İnsanları yalnızca dışarıdan gördüğümüz hâlleriyle değerlendirmenin ne kadar yanıltıcı olabileceğini anlatıyor. Geçmişi öğrendikçe karaktere bakışın değişmesi romanın en etkili yanı."},
+{t:"Eski Hastalık",a:"Reşat Nuri Güntekin",g:"Roman",s:0,c:["#D49A6A","#98633D"],r:"Geçmişten taşınan duyguların ve alışkanlıkların bugünkü kararları nasıl etkilediğini anlatan bir roman. Reşat Nuri'nin karakter ilişkilerini sade bir dille kurmasını seviyorum."},
+{t:"Aşk-ı Memnu",a:"Halit Ziya Uşaklıgil",g:"Klasik",s:0,c:["#6E8B83","#405D57"],r:"Karakterlerin arzuları, sırları ve birbirleriyle kurdukları gerilim romanı sürükleyici kılıyor. Dönemin aile yapısını ve toplumsal baskılarını da güçlü biçimde hissettiriyor."},
+{t:"İkircikli Biricik",a:"İlhami Algör",g:"Çağdaş",s:0,c:["#C48C9D","#8D5367"],r:"Alışılmış roman anlatısının dışına çıkan, dili ve bakış açısıyla okurdan dikkat isteyen bir kitap. Herkese göre olmayabilir ama farklı anlatım arayanların ilgisini çekebilir."},
+{t:"Kapak Kızı",a:"Ayfer Tunç",g:"Roman",s:0,c:["#A68D67","#6E5639"],r:"Bir fotoğrafın farklı insanlarda açtığı düşünceler üzerinden görünüş, yargı ve geçmiş meselelerini kurcalıyor. Karakterlerin bakış açıları değiştikçe aynı olaya başka türlü bakmaya başlıyorsun."},
+{t:"Bozkır Gelini",a:"Bekir Yıldız",g:"Öykü",s:0,c:["#7893B4","#455F80"],r:"Bekir Yıldız'ın bozkır insanını ve sert yaşam koşullarını yalın, doğrudan bir dille anlatması etkileyici. Öykülerdeki toplumsal gerçekçilik kolay unutulmuyor."}],
 film:[
 {l:1,t:"Amélie",a:"J.-P. Jeunet",g:"Romantik",y:2001,s:5,c:["#D98C8C","#A24F5E"],p:"122 dk",qt:"Küçük mutluluklar da hesaba katılır.",r:"Küçük iyilikler dünyası. Her izleyişte yüzümde bir gülümseme bırakıyor."},
 {t:"Spirited Away",a:"H. Miyazaki",g:"Animasyon",y:2001,s:5,c:["#6FB7A8","#3C7F78"],p:"125 dk",r:"Büyümeyi ve cesareti anlatan, görsel olarak muhteşem bir yolculuk."},
@@ -328,7 +374,7 @@ const $=i=>document.getElementById(i),st=n=>{n=+n||0;let h="";for(let i=1;i<=5;i
 let U={ph:[],ls:[],log:[]};
 const SD=typeof SITE_DATA!=="undefined"?SITE_DATA:null;
 if(SD){diary=SD.blog||diary;D.kitap=SD.kitap||D.kitap;D.film=SD.film||D.film;W=SD.W||W;Q=SD.Q||Q;U=SD.U||U}
-if(OWNER){try{const L=JSON.parse(localStorage.getItem("okurevi")||"null");if(L){D.kitap=L.kitap;D.film=L.film;W=L.W;Q=L.Q;diary=L.diary||diary;U=L.U||U}}catch(e){}}
+if(OWNER){try{const L=JSON.parse(localStorage.getItem("okurevi")||"null");if(L){D.kitap=[...D.kitap,...(L.kitap||[]).filter(x=>!D.kitap.some(y=>y.t===x.t))];D.film=L.film||D.film;W=L.W||W;Q=L.Q||Q;diary=L.diary||diary;U=L.U||U}}catch(e){}}
 function save(){if(!OWNER)return;try{localStorage.setItem("okurevi",JSON.stringify({kitap:D.kitap,film:D.film,W,Q,U,diary:diary.map(e=>({...e,v:[]}))}))}catch(e){$("fm").textContent="Kayıt alanı doldu. Yedek sayfasından indir."}}
 function del(k,i){D[k].splice(i,1);save();lst(k);home()}
 function img(f,max,t){return new Promise(r=>{const m=new Image();m.onload=()=>{const k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*k;c.height=m.height*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);r(c.toDataURL(t,.78))};m.src=URL.createObjectURL(f)})}

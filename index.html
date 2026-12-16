@@ -221,6 +221,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 .paper.fx{display:block;position:relative;overflow:hidden}
 .paper.fx .txt{position:relative;z-index:0;height:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 .paper.fx .layer{z-index:2}
+/* Published blog stickers participate in text flow: text wraps around them. */
+.paper.fx .layer[style*="display: contents"]{display:contents!important;position:static!important;inset:auto!important;overflow:visible!important}
+.paper.fx .layer[style*="display: contents"] .it{position:relative!important;display:inline-flex;vertical-align:top;pointer-events:none!important;max-width:42%;box-sizing:border-box}
+.paper.fx .txt{height:auto;min-height:0;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
 /* Çıkartma arka planı, kontur, bant ve kilit görünümü */
 .studio .it{box-sizing:border-box}
 .studio .it img{pointer-events:none}
@@ -441,7 +445,41 @@ snap:()=>{if(sel)sel.classList.remove("sel");const l=layer.cloneNode(true);l.que
 const ds=studio($("dst"),{ph:"Anını yaz…",video:1,free:1,h:700}),es=studio($("est"),{ph:"Yorumunu buraya yaz…",h:420});
 const ptags=e=>e.tg.map(t=>`<span class="tag">#${esc(t)}</span>`).join("");
 const vis=()=>diary.map((e,i)=>i).filter(i=>OWNER||!diary[i].p);
-function vh(h){const t=document.createElement("div");t.innerHTML=h||"";const p=t.querySelector(".paper");if(!p)return h||"";const ht=p.style.height;if(ht){p.style.minHeight=ht;p.style.height="auto"}return t.innerHTML}
+function vh(h){
+const t=document.createElement("div");t.innerHTML=h||"";const p=t.querySelector(".paper");if(!p)return h||"";
+const ht=parseInt(p.style.height)||700;if(ht){p.style.minHeight=ht+"px";p.style.height="auto"}
+const layer=p.querySelector(":scope > .layer"),txt=p.querySelector(":scope > .txt");
+if(layer&&txt){
+  /* Published view: stickers become flow elements before the text. The text wraps
+     beside each sticker and continues below it instead of painting underneath. */
+  p.insertBefore(layer,txt);
+  const items=[...layer.children].filter(n=>n.classList.contains("it"));
+  items.sort((a,b)=>(parseFloat(a.style.top)||0)-(parseFloat(b.style.top)||0));
+  let flowY=0;
+  for(const el of items){
+    const topPct=Math.max(0,Math.min(95,parseFloat(el.style.top)||0));
+    const leftPct=Math.max(0,Math.min(95,parseFloat(el.style.left)||0));
+    const targetY=ht*topPct/100;
+    const img=el.querySelector("img");
+    let itemH=img?Math.max(58,Math.min(150,(parseFloat(img.style.height)||90))):Math.max(48,el.offsetHeight||64);
+    if(el.classList.contains("tp"))itemH=26;
+    const itemW=img?90:Math.max(48,el.offsetWidth||64);
+    const widthPct=Math.min(45,itemW/760*100);
+    el.style.position="relative";el.style.top="auto";el.style.left="auto";el.style.right="auto";el.style.bottom="auto";
+    el.style.float=leftPct<50?"left":"right";el.style.clear="none";
+    el.style.marginTop=Math.max(0,targetY-flowY)+"px";
+    if(leftPct<50){el.style.marginLeft=leftPct+"%";el.style.marginRight="12px"}
+    else{el.style.marginRight=Math.max(0,100-leftPct-widthPct)+"%";el.style.marginLeft="12px"}
+    el.style.marginBottom="8px";el.style.maxWidth="42%";
+    flowY=Math.max(flowY,targetY+itemH+8);
+  }
+  layer.style.position="static";layer.style.inset="auto";layer.style.display="contents";layer.style.overflow="visible";layer.style.pointerEvents="none";
+  txt.style.position="relative";txt.style.height="auto";txt.style.minHeight="0";txt.style.whiteSpace="pre-wrap";txt.style.overflowWrap="anywhere";
+  /* Keep floats in the same formatting context as the story text. */
+  p.style.overflow="visible";
+}
+return t.innerHTML
+}
 function iso(d){return (d||new Date()).toLocaleDateString("sv-SE")}
 function edate(e){return e.dt||("2026-12-"+String(e.d||1).padStart(2,"0"))}
 function fd(e){const [y,m,d]=edate(e).split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}

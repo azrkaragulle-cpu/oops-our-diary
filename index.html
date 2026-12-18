@@ -448,7 +448,7 @@ $("mnu").innerHTML=V.filter(x=>!x[2]).map(x=>`<a href="#${x[0]}">${x[1]}</a>`).j
 $("foot").textContent="Oops, Our Diary · A. Karagülle";
 $("emb").textContent=OWNER?"🔓":"🔒";
 $("emb").onclick=()=>{if(OWNER){try{localStorage.removeItem("oe_admin");localStorage.removeItem("oe_sb")}catch(e){}location.reload();return}scrollTo(0,0);$("pw").hidden=!$("pw").hidden;if(!$("pw").hidden)$("pwi").focus()};
-const go=async()=>{$("pwm").textContent="Giriş yapılıyor…";try{await sbLogin(ADMIN_EMAIL,$("pwi").value);location.reload()}catch(e){$("pwm").textContent=e.auth?"E-posta veya şifre yanlış.":"Bağlantı kurulamadı."}};
+const go=async()=>{$("pwm").textContent="Giriş yapılıyor…";try{await sbLogin(ADMIN_EMAIL,$("pwi").value);location.reload()}catch(e){$("pwm").textContent=e.auth?"Giriş başarısız: "+e.message:"Bağlantı kurulamadı: "+(e&&e.message||e)}};
 $("pwb").onclick=go;$("pwi").onkeydown=e=>{if(e.key==="Enter")go()};
 const MO=["😊","🥰","😴","😢","🤩"];let mood="😊",tagF="";
 $("moods").innerHTML=MO.map(m=>`<button class="${m==mood?"on":""}" onclick="mood='${m}';[...$('moods').children].forEach(b=>b.classList.toggle('on',b.textContent=='${m}'))">${m}</button>`).join("");

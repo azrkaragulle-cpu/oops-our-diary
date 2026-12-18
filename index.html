@@ -323,7 +323,7 @@ try{
  try{
   if(window.SBSES){const r=await window.sbRest("site_data?id=eq.private&select=data,updated_at");
    if(r.ok){const a=await r.json();if(a[0]){window.SB.ver=a[0].updated_at;if(a[0].data&&a[0].data.kitap){data=a[0].data;window.SB.hadPrivate=true}}}
-   else if(r.status==401||r.status==403){ls.d("oe_sb");window.SBSES=null}}
+   else{let tx="";try{tx=(await r.text()).slice(0,220)}catch(e){}window.SBERR="Veritabanı okunamadı ("+r.status+"): "+tx;if(r.status==401){ls.d("oe_sb");window.SBSES=null}}}
   if(!data){const r=await window.sbRest("site_data?id=eq.public&select=data");if(r.ok){const a=await r.json();if(a[0]&&a[0].data&&a[0].data.kitap)data=a[0].data}}
  }catch(e){}
  window.SBDATA=data;
@@ -335,6 +335,7 @@ try{
 </script>
 <script type="text/plain" id="mainjs">
 const OWNER=!!window.SBSES;
+if(window.SBERR)setTimeout(()=>{pubBadge(window.SBERR,false);const b=$("pubbadge");if(b){clearTimeout(b._t);b.style.maxWidth="80vw"}},600);
 if(OWNER)document.body.classList.add("owner");
 const VA=[["ana","Ana sayfa","🏠"],["kitap","Kitaplar","📖"],["film","Filmler","🎬"],["gunluk","Blog","📔"],["duvar","Fotoğraf duvarı"],["liste","İkimizin listesi"],["istek","İstek listesi"],["alinti","Alıntılar"],["istat","İstatistik"],["yilsonu","Yıl sonu"],["ekle","Ekle",,1],["yedek","Yedek",,1]];
 const V=VA.filter(x=>OWNER||!x[3]);

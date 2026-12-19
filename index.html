@@ -246,6 +246,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 .fr.tape{background:#fff;padding:6px 6px 24px;box-shadow:0 2px 6px rgba(0,0,0,.25);width:120px;position:relative}.fr.tape img{width:100%;height:100px;object-fit:cover}.fr.tape::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;background:repeating-linear-gradient(45deg,#F5A9C0 0 8px,#FDE3EB 8px 16px);opacity:.9;transform:rotate(-4deg)}
 .fr.film{background:#1f1f1f;padding:10px 8px;border-radius:4px;width:120px}.fr.film img{width:100%;height:84px;object-fit:cover;border:2px solid #333}
 .fr.oval img{width:100px;height:120px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.kpick{display:flex;gap:8px;flex-wrap:wrap;max-height:240px;overflow:auto;padding:4px}.kpick .th{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:3px solid transparent;cursor:pointer;flex:none}.kpick .th img{width:100%;height:100%;object-fit:cover;display:block}.kpick .th.on{border-color:var(--acc)}.kpick .th b{position:absolute;top:3px;left:3px;background:var(--acc);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;display:grid;place-items:center}
+.kact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#kpv{margin-top:12px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:14px}.kc{position:relative;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(60,40,50,.18);background:#fff}.kc img{display:block;width:100%}.kc .x{position:absolute;top:6px;right:6px;z-index:3;border:0;background:var(--accs);color:var(--acc);border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:16px;line-height:1;padding:0}
+#qbox .qh{font:700 14px Nunito,sans-serif;color:var(--acc)}#qbox .qq{font:600 22px/1.35 Fraunces,serif;margin:8px 0 12px;color:var(--ink)}
+#qbox .qans{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:10px}#qbox .qans>div{background:var(--accs);border-radius:14px;padding:10px 12px;white-space:pre-wrap}#qbox .qans b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+#qbox .qform{display:grid;gap:8px;margin-top:6px}#qbox .qbtn{display:flex;gap:8px;flex-wrap:wrap}
+#qbox details{margin-top:12px}#qbox summary{cursor:pointer;color:var(--acc);font-weight:700}.qo{border-top:1px dashed var(--line);padding:10px 0;white-space:pre-wrap}.qo .qd{font-size:12px;color:var(--mute)}.qo b{display:block;margin:2px 0 4px}.qo .x2{border:0;background:var(--accs);color:var(--acc);border-radius:50%;width:24px;height:24px;cursor:pointer;float:right}
+
 /* Çıkartma arka planı, kontur, bant ve kilit görünümü */
 .studio .it{box-sizing:border-box}
 .studio .it img{pointer-events:none}
@@ -290,6 +298,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
 <section id="ana">
   <div class="card" style="margin-bottom:16px"><h3 style="color:var(--b)">Okuma hedefim</h3><div class="prog"><i id="pg"></i></div><div class="meta"><span id="pt"></span> · hedef: <input class="own" id="goal" type="number" min="1" value="24" style="width:70px;display:inline;padding:2px 8px" aria-label="Yıllık kitap hedefi"><span id="gtxt"></span> kitap</div></div>
   <div class="card" id="seri" style="margin-bottom:16px"></div>
+  <div class="card" id="qbox" style="margin-bottom:16px"></div>
   <div class="row" style="margin-bottom:18px"><div class="card"><h3>Ayın kitabı</h3><div id="fk" style="margin-top:10px"></div></div><div class="card"><h3 style="color:var(--f)">Ayın filmi</h3><div id="ff" style="margin-top:10px"></div></div></div>
   <h2 style="margin:22px 0 12px;color:var(--b)">Son yorumlar</h2><div class="grid" id="son"></div>
   <h2 style="margin:26px 0 12px;color:var(--g)">Blogdan</h2><div class="grid" id="sonb"></div>
@@ -306,7 +315,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
     </div>
   </div>
 </section>
-<section id="duvar"><div class="band"><h2>Fotoğraf duvarı</h2></div><div class="form own"><label>Fotoğraflar<input type="file" id="wf" accept="image/*" multiple></label><input id="wc" placeholder="Altına yazılacak not" aria-label="Not"><button class="btn" id="wa">Duvara as</button></div><div class="wall" id="wall"></div><div class="lb" id="lb" hidden></div></section>
+<section id="duvar"><div class="band"><h2>Fotoğraf duvarı</h2></div><div class="form own"><label>Fotoğraflar<input type="file" id="wf" accept="image/*" multiple></label><input id="wc" placeholder="Altına yazılacak not" aria-label="Not"><button class="btn" id="wa">Duvara as</button></div><div class="wall" id="wall"></div>
+<div class="form own" id="kform" style="margin-top:22px"><h3 style="color:var(--acc)">Kolaj oluştur</h3><div class="meta">Duvardaki fotoğraflardan 2 ile 6 tanesini sırayla seç.</div><div class="kpick" id="kpick"></div><div class="chips" id="kst"></div><input id="kcap" placeholder="Kolajın başlığı (isteğe bağlı)" aria-label="Kolaj başlığı"><button type="button" class="btn" id="kgo">Kolajı oluştur</button><div class="meta" id="km"></div><div id="kpv"></div><div class="kact" id="kact" hidden><button type="button" class="btn" id="ksave">Kolajı kaydet</button><button type="button" class="btn soft" id="kshuf">Karıştır</button><button type="button" class="btn soft" id="kdl">Bilgisayara indir</button></div></div>
+<h3 id="kh" style="margin:22px 0 4px;color:var(--acc)" hidden>Kolajlar</h3><div class="kgrid" id="kgrid"></div><div class="lb" id="lb" hidden></div></section>
 <section id="liste"><div class="band"><h2>İkimizin listesi</h2></div><div class="form own"><div class="row"><input id="lt" placeholder="Ne yapalım?" aria-label="Madde"></div><div class="chips" id="lck"></div><div class="chips" id="lkk" hidden><button type="button" class="chip on" data-v="kitap">📖 Kitap</button><button type="button" class="chip" data-v="film">🎬 Film</button></div><input type="hidden" id="lc" value="Gidilecek yerler"><input type="hidden" id="lkv" value="kitap"><button class="btn" id="la">Listeye ekle</button></div><div class="prog"><i id="lpg"></i></div><div class="meta" id="lpt" style="text-align:center"></div><div class="chips" id="lch" style="margin:10px 0"></div><div id="lis"></div></section>
 <section id="istek"><div class="band"><h2>İstek listesi</h2></div><div class="form own"><div class="row"><input id="wt" placeholder="Ad" aria-label="Ad"></div><div class="chips" id="wkk"><button type="button" class="chip on" data-v="kitap">📖 Kitap</button><button type="button" class="chip" data-v="film">🎬 Film</button></div><input type="hidden" id="wk" value="kitap"><button class="btn" id="wb">Listeye ekle</button></div><div class="grid" id="wl"></div></section>
 <section id="alinti"><div class="band"><h2>Alıntı köşesi</h2></div><div class="form own"><textarea id="qt" rows="3" placeholder="Alıntı" aria-label="Alıntı"></textarea><input id="qs" placeholder="Kaynak (kitap ya da film)" aria-label="Kaynak"><button class="btn" id="qb">Alıntıyı ekle</button></div><div id="ql"></div></section>
@@ -579,16 +590,89 @@ $("bar").innerHTML=V.filter(x=>x[2]).slice(0,4).map(([i,l,e])=>`<a href="#${i}" 
 function route(){let v=location.hash.slice(1),sec,m=v.match(/^(kitap|film|blog)-(\d+)$/);
 if(m&&(m[1]=="blog"?diary[+m[2]]&&(OWNER||!diary[+m[2]].p):D[m[1]][+m[2]])){sec="detay";v=m[1]=="blog"?"gunluk":m[1];m[1]=="blog"?post(+m[2]):detay(m[1],+m[2])}else{if(!V.some(x=>x[0]==v)&&v!="menu")v="ana";sec=v}
 document.body.dataset.v=v;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==sec));
-document.querySelectorAll("[data-i]").forEach(a=>a.classList.toggle("on",a.dataset.i==v));if(ed&&v!="ekle")endEdit();if(v=="ana"){home();seri()}if(v=="istat")stats();if(v=="yilsonu")ysonu();if(v=="duvar")wall();if(v=="liste")lis();scrollTo(0,0)}
+document.querySelectorAll("[data-i]").forEach(a=>a.classList.toggle("on",a.dataset.i==v));if(ed&&v!="ekle")endEdit();if(v=="ana"){home();seri();qbox()}if(v=="istat")stats();if(v=="yilsonu")ysonu();if(v=="duvar")wall();if(v=="liste")lis();scrollTo(0,0)}
 const LC=["Gidilecek yerler","İlk kez yapacaklarımız","İzleyecekler ve okuyacaklar","Küçük hayaller"];let lf="";
 const tr=()=>new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
-function wall(){$("wall").innerHTML=U.ph.map((p,i)=>`<div class="pl" onclick="zoom(${i})"><button class="x own" aria-label="Sil" onclick="event.stopPropagation();delU('ph',${i})">×</button><img alt="" src="${p.i}"><div class="cap">${esc(p.c||"")}</div></div>`).join("")}
+function wall(){$("wall").innerHTML=U.ph.map((p,i)=>`<div class="pl" onclick="zoom(${i})"><button class="x own" aria-label="Sil" onclick="event.stopPropagation();delU('ph',${i})">×</button><img alt="" src="${p.i}"><div class="cap">${esc(p.c||"")}</div></div>`).join("");KSEL=[];kpick();kolaj()}
 function zoom(i){const p=U.ph[i];$("lb").innerHTML=`<div class="pl big"><img alt="" src="${p.i}"><div class="cap">${esc(p.c||"")}</div></div>`;$("lb").hidden=false}
 function delU(k,i){U[k].splice(i,1);save();wall();lis()}
 function lis(){const n=U.ls.length+W.length,d=U.ls.filter(x=>x.d).length+W.filter(x=>x.d).length;$("lpg").style.width=(n?d/n*100:0)+"%";$("lpt").textContent=n?`${d} / ${n} tamamlandı`:"";
 $("lch").innerHTML=["Tümü",...LC].map(c=>`<button class="chip${(c=="Tümü"&&!lf)||c==lf?" on":""}" onclick="lf='${c=="Tümü"?"":c}';lis()">${c}</button>`).join("");
 $("lis").innerHTML=LC.filter(c=>!lf||c==lf).map(c=>{const L=U.ls.map((x,i)=>[x,i]).filter(([x])=>x.c==c);const wl=c==LC[2]?W.map((w,i)=>`<div class="li${w.d?" ok":""}"><button class="ck" ${OWNER?`onclick="togW(${i})"`:"tabindex=-1"} aria-label="İşaretle">${w.d?"♥":""}</button><span>${w.k=="film"?"🎬":"📖"} ${esc(w.t)}</span><small>${w.d?esc(w.d):w.k}</small><button class="x2 own" aria-label="Sil" onclick="delW(${i})">×</button></div>`).join(""):"";return L.length||wl?`<h3 class="lh">${c}</h3>`+L.map(([x,i])=>`<div class="li${x.d?" ok":""}"><button class="ck" ${OWNER?`onclick="tog(${i})"`:"tabindex=-1"} aria-label="İşaretle">${x.d?"♥":""}</button><span>${esc(x.t)}</span>${x.d?`<small>${esc(x.d)}</small>`:""}<button class="x2 own" aria-label="Sil" onclick="delU('ls',${i})">×</button></div>`).join("")+wl:""}).join("")}
 function tog(i){const x=U.ls[i];x.d=x.d?"":tr();save();lis()}
+/* ===== Kolaj ===== */
+var KSEL=[],KST="polaroid",KSEED=7,KCV=null;
+const KSTYLES=[["polaroid","Polaroid"],["scrap","Scrapbook"],["vintage","Vintage"],["film","Film şeridi"],["grid","Temiz ızgara"],["pastel","Pastel"]];
+function kpick(){const b=$("kpick");if(!b)return;b.innerHTML=U.ph.length?U.ph.map((p,i)=>{const n=KSEL.indexOf(i);return `<div class="th${n>=0?" on":""}" data-i="${i}"><img alt="" src="${p.i}">${n>=0?`<b>${n+1}</b>`:""}</div>`}).join(""):'<span class="meta">Önce duvara fotoğraf as.</span>'}
+function kolaj(){const c=U.col||[],h=$("kh");if(!h)return;h.hidden=!c.length;$("kgrid").innerHTML=c.map((p,i)=>`<div class="kc" onclick="zoomK(${i})"><button class="x own" aria-label="Sil" onclick="event.stopPropagation();delU('col',${i})">×</button><img alt="" src="${p.i}"></div>`).join("")}
+function zoomK(i){const p=(U.col||[])[i];if(!p)return;$("lb").innerHTML=`<div class="pl big" style="padding:0;background:none;box-shadow:none;transform:none"><img alt="" src="${p.i}"><a class="btn sm" href="${p.i}" download="kolaj.jpg" onclick="event.stopPropagation()" style="margin-top:10px;display:inline-block">İndir</a></div>`;$("lb").hidden=false}
+function loadIm(src){return new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src=src})}
+function cover(im,w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,w,h);return c}
+function sepia(c){const x=c.getContext("2d"),d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2];a[i]=Math.min(255,.393*r+.769*g+.189*b);a[i+1]=Math.min(255,.349*r+.686*g+.168*b);a[i+2]=Math.min(255,.272*r+.534*g+.131*b)}x.putImageData(d,0,0);return c}
+function krnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>{s=s*16807%2147483647;return(s-1)/2147483646}}
+function kslots(n,W,H,pad,cols){const rows=Math.ceil(n/cols),cw=(W-pad*2)/cols,ch=(H-pad*2)/rows,o=[];for(let i=0;i<n;i++){const r=Math.floor(i/cols),inRow=r==rows-1?n-r*cols:cols,c=i-r*cols,off=(cols-inRow)*cw/2;o.push({x:pad+off+c*cw+cw/2,y:pad+r*ch+ch/2,w:cw,h:ch})}return o}
+async function makeCollage(srcs,style,cap,seed){
+ try{await Promise.all(['40px Caveat','italic 40px Fraunces','700 40px Nunito','40px "Dancing Script"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const ims=(await Promise.all(srcs.map(loadIm))).filter(Boolean),n=ims.length,R=krnd(seed),W=1000,cols=n<=4?2:3,rows=Math.ceil(n/cols);
+ const cv=document.createElement("canvas"),x=cv.getContext("2d"),rr=(a,b)=>a+(b-a)*R();
+ const title=(font,col,y)=>{if(!cap)return;x.font=font;x.fillStyle=col;x.textAlign="center";x.textBaseline="middle";x.fillText(cap,W/2,y,W-100)};
+ const rrect=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+ if(style=="polaroid"||style=="scrap"||style=="vintage"){
+  const H0=rows==1?600:rows==2?920:1240,H=H0+(cap?110:30);cv.width=W;cv.height=H;
+  if(style=="polaroid"){x.fillStyle="#FBF3E6";x.fillRect(0,0,W,H);x.fillStyle="rgba(176,74,114,.08)";for(let i=0;i<60;i++){x.beginPath();x.arc(R()*W,R()*H,3+R()*3,0,7);x.fill()}}
+  else if(style=="scrap"){x.fillStyle="#E6D0A8";x.fillRect(0,0,W,H);x.strokeStyle="rgba(120,90,50,.12)";x.lineWidth=1;for(let i=0;i<150;i++){const yy=R()*H;x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy+rr(-6,6));x.stroke()}}
+  else{const g=x.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,H*.75);g.addColorStop(0,"#F1E4C6");g.addColorStop(1,"#C9AE80");x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle="rgba(90,70,48,.55)";x.lineWidth=3;x.strokeRect(22,22,W-44,H-44);x.lineWidth=1;x.strokeRect(32,32,W-64,H-64)}
+  const tp=["#F5A9C0","#B9A6E8","#8FC9BC","#F0BE8A"];
+  kslots(n,W,H0,50,cols).forEach((s,i)=>{
+   const side=Math.min(s.w*.88,s.h*.9/(style=="polaroid"?1.18:style=="scrap"?.86:1.02)),m=style=="polaroid"?side*.07:side*.04,inner=Math.round(side-m*2),ih=Math.round(style=="scrap"?inner*.78:inner),fh=ih+m+(style=="polaroid"?m*3.6:m);
+   let ph=cover(ims[i],inner,ih);if(style=="vintage")ph=sepia(ph);
+   x.save();x.translate(s.x,s.y);x.rotate(rr(-1,1)*(style=="vintage"?.045:.11));
+   x.shadowColor="rgba(0,0,0,.30)";x.shadowBlur=18;x.shadowOffsetY=6;x.fillStyle=style=="vintage"?"#F7EEDB":"#fff";x.fillRect(-side/2,-fh/2,side,fh);
+   x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetY=0;x.drawImage(ph,-inner/2,-fh/2+m);
+   if(style=="scrap"){x.globalAlpha=.85;x.fillStyle=tp[i%4];x.save();x.translate(0,-fh/2);x.rotate(rr(-.35,.35));x.fillRect(-48,-15,96,30);x.restore();x.globalAlpha=1}
+   x.restore()});
+  if(style=="scrap"){const em=["✨","💕","🌸","⭐","🍃"];x.font="52px serif";x.textAlign="center";x.textBaseline="middle";for(let i=0;i<6;i++)x.fillText(em[i%5],rr(60,W-60),rr(60,H0-30))}
+  if(style=="polaroid")title("56px Caveat,cursive","#5A4A2A",H0+55);
+  else if(style=="scrap")title('60px "Dancing Script",cursive',"#7A4A2A",H0+55);
+  else title("italic 46px Fraunces,serif","#5A4630",H0+48);
+ }else if(style=="film"){
+  const r3=Math.ceil(n/3),H=30+r3*290+(cap?110:10);cv.width=W;cv.height=H;x.fillStyle="#2A2420";x.fillRect(0,0,W,H);
+  for(let r=0;r<r3;r++){const y0=30+r*290;x.fillStyle="#141414";x.fillRect(0,y0,W,260);
+   for(let k=0;k<W/34;k++){x.fillStyle="#EFE9DC";[y0+12,y0+234].forEach(yy=>{rrect(k*34+10,yy,18,14,3);x.fill()})}
+   const inRow=Math.min(3,n-r*3),tw=inRow*290+(inRow-1)*14,sx=(W-tw)/2;
+   for(let k=0;k<inRow;k++)x.drawImage(cover(ims[r*3+k],290,196),sx+k*304,y0+32)}
+  title('700 40px "Courier New",monospace',"#F0BE8A",H-55);
+ }else{
+  const pastel=style=="pastel",pad=pastel?60:44,gap=pastel?30:16,cw=Math.floor((W-pad*2-gap*(cols-1))/cols),H=pad*2+rows*cw+gap*(rows-1)+(cap?110:0);cv.width=W;cv.height=H;
+  if(pastel){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#FDE3EB");g.addColorStop(1,"#E9E1F8");x.fillStyle=g}else x.fillStyle="#FFFDF8";x.fillRect(0,0,W,H);
+  for(let i=0;i<n;i++){const r=Math.floor(i/cols),inRow=r==rows-1?n-r*cols:cols,c=i-r*cols,px=pad+(cols-inRow)*(cw+gap)/2+c*(cw+gap),py=pad+r*(cw+gap);
+   if(pastel){x.save();x.shadowColor="rgba(120,60,90,.25)";x.shadowBlur=16;x.shadowOffsetY=5;x.fillStyle="#fff";rrect(px-10,py-10,cw+20,cw+20,26);x.fill();x.restore()}
+   x.save();rrect(px,py,cw,cw,pastel?18:14);x.clip();x.drawImage(cover(ims[i],cw,cw),px,py);x.restore()}
+  if(pastel){const em=["💗","💜","✨"];x.font="46px serif";x.textAlign="center";x.textBaseline="middle";for(let i=0;i<6;i++)x.fillText(em[i%3],rr(30,W-30),i%2?rr(10,36):H-rr(10,36)-(cap?110:0))}
+  if(pastel)title('64px "Dancing Script",cursive',"#B04A72",H-62);else title('700 44px Nunito,sans-serif',"#7A62B0",H-62);
+ }
+ return cv}
+async function kdraw(){$("km").textContent="Hazırlanıyor…";try{KCV=await makeCollage(KSEL.map(i=>U.ph[i].i),KST,$("kcap").value.trim(),KSEED);const pv=$("kpv");pv.innerHTML="";KCV.style.cssText="width:100%;max-width:560px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.2);display:block";pv.appendChild(KCV);$("kact").hidden=false;$("km").textContent=""}catch(e){$("km").textContent="Kolaj oluşturulamadı."}}
+if($("kpick")){
+$("kpick").onclick=e=>{const t=e.target.closest(".th");if(!t)return;const i=+t.dataset.i,n=KSEL.indexOf(i);if(n>=0)KSEL.splice(n,1);else{if(KSEL.length>=6){$("km").textContent="En fazla 6 fotoğraf seçebilirsin.";return}KSEL.push(i)}$("km").textContent="";kpick()};
+$("kst").innerHTML=KSTYLES.map(([v,t],j)=>`<button type="button" class="chip${j?"":" on"}" data-v="${v}">${t}</button>`).join("");
+$("kst").onclick=e=>{const b=e.target.closest("button");if(!b)return;KST=b.dataset.v;[...$("kst").children].forEach(y=>y.classList.toggle("on",y==b));if(KCV)kdraw()};
+$("kgo").onclick=()=>{if(KSEL.length<2){$("km").textContent="En az 2 fotoğraf seç.";return}KSEED=Math.floor(Math.random()*1e6)+1;kdraw()};
+$("kshuf").onclick=()=>{KSEED=Math.floor(Math.random()*1e6)+1;kdraw()};
+$("ksave").onclick=()=>{if(!KCV)return;U.col=U.col||[];U.col.unshift({i:KCV.toDataURL("image/jpeg",.82),c:$("kcap").value.trim(),s:KST});save();kolaj();$("kpv").innerHTML="";$("kact").hidden=true;KCV=null;KSEL=[];kpick();$("km").textContent="Kolaj kaydedildi ✓"};
+$("kdl").onclick=()=>{if(!KCV)return;const a=document.createElement("a");a.href=KCV.toDataURL("image/jpeg",.9);a.download="kolaj.jpg";a.click()};
+}
+/* ===== Günün sorusu ===== */
+const QS=["Bugün seni en çok ne güldürdü?","Birlikte yaptığımız en sevdiğin şey ne?","Bir gün her şeyi bırakıp gitsek nereye gitmek isterdin?","Seninle ilk karşılaştığımızda aklından ne geçmişti?","Bu hafta bana en çok neyi iyi yaptın diye düşünüyorsun?","Beni en çok hangi halimle seviyorsun?","Birlikte öğrenmek istediğin bir şey var mı?","Çocukken en sevdiğin yemek neydi?","Bugün için minnettar olduğun üç şey ne?","Beraber izlediğimiz en güzel film hangisiydi?","Sabahları ilk aklına gelen şey ne?","Beni tek kelimeyle anlatsan ne derdin?","Birlikte yaşadığımız en komik an hangisi?","Yıl bitmeden birlikte yapmak istediğin bir şey ne?","Hangi şarkı bana seni hatırlatıyor?","Beraber yapmaktan hiç sıkılmadığın şey ne?","Ev kurduğumuzda olmazsa olmaz dediğin şey ne?","Bugün seni yoran bir şey oldu mu?","Beni ilk fark ettiğin an neydi?","Seninle geçen en huzurlu gün hangisiydi?","Bir süper gücün olsa hangisini seçerdin?","Sana en çok kendini iyi hissettiren söz ne?","En sevdiğin ortak anımız hangisi?","Bu ay okuduğun ya da izlediğin en iyi şey ne oldu?","Beraber hiç denemediğimiz ama denemek istediğin bir şey var mı?","Hayatında en çok hangi anı tekrar yaşamak isterdin?","Seni en çok ne rahatlatır?","Bana hiç söylemediğin ama söylemek istediğin bir şey var mı?","Yağmurlu bir günde birlikte ne yapardık?","Beni en çok neyle şaşırttın?","Beş yıl sonra nerede olmak istersin?","Birlikte pişirdiğimiz en güzel yemek neydi?","Bugün kendin için ne yaptın?","Sana en çok iyi gelen koku ya da ses ne?","Bir gün için görünmez olsan ne yapardın?","Hangi mevsimi birlikte daha çok seviyorsun?","Beni ilk kez güldürdüğün an neydi?","Birbirimizden öğrendiğin en güzel şey ne?","Mutlu olduğunda ilk kime haber vermek istersin?","Dünyada gitmek istediğin ilk üç yer neresi?","Bugün aklında en çok ne vardı?","Sana kendimi nasıl daha yakın hissettirebilirim?","Birlikte yapacağımız bir gezi için ne planlardın?","Çocukken büyüyünce ne olmak isterdin?","Beni gülümseten küçük bir şey söyle.","Seninle geçirdiğim bir günü kutlamak istesen ne yapardın?","Bugün hangi anı fotoğraflamak isterdin?","En sevdiğin ortak alışkanlığımız ne?","İkimizin ortak bir hobisi olsa ne olurdu?","Bu yılın sana öğrettiği en önemli şey ne?","Gelecek yıl birbirimize hangi sözü verelim?","En güzel hediyeyi hiç aldın mı, nasıl biriydi?","Beraber uyuyakaldığımız en tatlı an hangisiydi?","Bir kitabın içinde yaşasan hangisini seçerdin?","Beni hangi şarkıyla anlatırdın?","Bugün sana en çok kim ya da ne iyi geldi?","Evde tembel bir gün geçirsek neler yapardık?","Sana özel bir sürpriz yapsam ne olmasını isterdin?","Bu hafta kendinle ilgili beğendiğin bir şey ne?","Hayatımızın filmi olsa adı ne olurdu?","Bana en sevdiğin yönümü söyler misin?"];
+function tk(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var QSKIP=0;
+function qdef(){const d=new Date(),n=QS.length,i=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)+QSKIP;return QS[((i%n)+n)%n]}
+function qbox(){const el=$("qbox");if(!el)return;U.qa=U.qa||[];const t=tk(),e=U.qa.find(x=>x.d==t),old=U.qa.filter(x=>x.d!=t&&(x.a||x.b)).slice(0,40);
+ const v1=$("qa1")?$("qa1").value:(e?e.a||"":""),v2=$("qa2")?$("qa2").value:(e?e.b||"":""),q=$("qqt")?$("qqt").textContent:(e?e.q:qdef());
+ el.innerHTML=`<div class="qh">💬 Günün sorusu</div><div class="qq" id="qqt">${esc(q)}</div>${e&&(e.a||e.b)?`<div class="qans"><div><b>Azra</b>${esc(e.a||"–")}</div><div><b>İbrahim</b>${esc(e.b||"–")}</div></div>`:`<div class="meta">Bugün için henüz cevap yok.</div>`}<div class="own qform"><textarea id="qa1" rows="2" placeholder="Azra’nın cevabı" aria-label="Azra’nın cevabı">${esc(v1)}</textarea><textarea id="qa2" rows="2" placeholder="İbrahim’in cevabı" aria-label="İbrahim’in cevabı">${esc(v2)}</textarea><div class="qbtn"><button type="button" class="btn sm" id="qsv">Cevapları kaydet</button><button type="button" class="btn soft sm" id="qnx">Başka soru</button></div></div>${old.length?`<details class="qold"><summary>Geçmiş sorular (${old.length})</summary>${old.map(o=>`<div class="qo"><button class="x2 own" aria-label="Sil" onclick="delQ('${o.d}')">×</button><div class="qd">${o.d.split("-").reverse().join(".")}</div><b>${esc(o.q)}</b>${o.a?`<div><i>Azra:</i> ${esc(o.a)}</div>`:""}${o.b?`<div><i>İbrahim:</i> ${esc(o.b)}</div>`:""}</div>`).join("")}</details>`:""}`;
+ $("qsv").onclick=()=>{const a=$("qa1").value.trim(),b=$("qa2").value.trim();if(!a&&!b)return;const qq=$("qqt").textContent;let x=U.qa.find(y=>y.d==t);if(x){x.q=qq;x.a=a;x.b=b}else U.qa.unshift({d:t,q:qq,a:a,b:b});save();qbox()};
+ $("qnx").onclick=()=>{QSKIP++;$("qqt").textContent=qdef()}}
+function delQ(d){if(!confirm("Bu soru ve cevapları silinsin mi?"))return;U.qa=(U.qa||[]).filter(x=>x.d!=d);save();qbox()}
 $("wa").onclick=async()=>{const fs=$("wf").files;if(!fs.length)return;for(const f of fs)U.ph.unshift({i:await img(f,700,"image/jpeg"),c:$("wc").value});$("wf").value="";$("wc").value="";save();wall()};
 $("la").onclick=()=>{const t=$("lt").value.trim();if(!t)return;if($("lc").value==LC[2]){W.unshift({t,k:$("lkv").value,d:""});wish()}else U.ls.push({t,c:$("lc").value,d:""});$("lt").value="";save();lis()};
 $("lb").onclick=()=>$("lb").hidden=true;addEventListener("keydown",e=>{if(e.key=="Escape")$("lb").hidden=true});

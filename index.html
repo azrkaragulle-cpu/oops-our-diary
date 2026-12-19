@@ -641,13 +641,14 @@ function startEdit(k,i){const o=D[k][i];ed={k,i};location.hash="ekle";
 $("ft").value=k;[...$("ftk").children].forEach(x=>x.classList.toggle("on",x.dataset.v==k));
 $("fl").checked=!!o.l;$("fc").value="";$("fa").value=o.t;$("fy").value=o.a=="—"?"":o.a;$("fg").value=o.g=="Diğer"?"":o.g;
 $("fs").value=String(o.s);$("fs2").value=String(o.s2||0);$("fd").value=o.dt||"";$("fp").value=o.p||"";$("fq").value=o.qt||"";$("fn").value=o.n||"";
-$("eh").textContent="Kartı düzenle";$("fb").textContent="Değişiklikleri kaydet";$("fx").hidden=false;$("fm").textContent="Yorum boş kalırsa eskisi korunur."}
+es.clear();try{const old=(o.r&&o.r!=="Henüz yorum yazılmadı.")?o.r:"";es.load({x:old,h:o.h||""});ed.cl=1}catch(e){ed.cl=0}
+$("eh").textContent="Kartı düzenle";$("fb").textContent="Değişiklikleri kaydet";$("fx").hidden=false;$("fm").textContent="Yorumu aşağıdaki kâğıttan değiştirebilirsin.";setTimeout(()=>{const x=$("est");if(x)x.scrollIntoView({behavior:"smooth",block:"center"})},350)}
 function endEdit(){ed=null;$("f").reset();es.clear();$("ft").value="kitap";[...$("ftk").children].forEach(x=>x.classList.toggle("on",x.dataset.v=="kitap"));
 $("eh").textContent="Yeni kart ekle";$("fb").textContent="Kartı ekle";$("fx").hidden=true;$("fm").textContent=""}
 async function saveEdit(t){const {k:ok,i}=ed,o=D[ok][i],k=$("ft").value,qt=$("fq").value.trim();
 if($("fc").files[0])o.img=await img($("fc").files[0],420,"image/jpeg");
 Object.assign(o,{t,a:$("fy").value||"—",g:$("fg").value||"Diğer",s:+$("fs").value,s2:+$("fs2").value,dt:$("fd").value,p:$("fp").value,qt,n:$("fn").value.trim(),l:$("fl").checked});
-if(es.has()){o.r=es.text()||o.r;o.h=es.snap()}
+if(es.has()){o.r=es.text()||o.r;o.h=es.snap()}else if(ed.cl){o.r="Henüz yorum yazılmadı.";o.h=""}
 if(qt&&!Q.some(q=>q.q==qt))Q.unshift({q:qt,s:t});
 let ni=i;if(k!=ok){D[ok].splice(i,1);D[k].unshift(o);ni=0}
 save();endEdit();lst(k);home();alin();location.hash=k+"-"+ni}

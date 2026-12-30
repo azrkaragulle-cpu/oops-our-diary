@@ -375,6 +375,42 @@ header{grid-template-columns:auto 1fr auto}
 header h1{white-space:nowrap}
 #sonb{grid-template-columns:repeat(2,1fr)}
 @media (max-width:680px){header{grid-template-columns:1fr auto}#sonb{grid-template-columns:1fr}}
+
+/* Menü: tüm sayfalar, masaüstünde logo satırının altında; telefonda kaydırılabilir alt çubuk */
+header{grid-template-columns:1fr auto}
+header nav{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:flex-start;padding:10px 0 4px;flex-wrap:wrap}
+@media (max-width:680px){
+.bar{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:2px}.bar::-webkit-scrollbar{display:none}
+.bar a{flex:none;min-width:76px;padding:0 6px;white-space:nowrap}
+}
+
+/* === Tüm site: aynı stil (yumuşak kartlar, hap şeklinde kontroller) === */
+.tools{gap:10px;margin:0 0 20px}
+input,select,textarea{border-radius:16px;border:1px solid var(--line);padding:11px 16px}
+.tools input,.tools select{border-radius:999px}
+.chip{padding:6px 16px;border:1px solid var(--line);color:var(--mute);font-weight:700}
+.chip.on{background:var(--accs);color:var(--acc);border-color:transparent}
+.btn{padding:11px 22px;box-shadow:none}.btn.sm{padding:6px 14px}
+.btn:hover{box-shadow:0 6px 14px rgba(90,60,30,.14)}
+.grid{gap:24px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{padding:16px}
+.card h3{font-size:19px}
+.tiles{gap:16px}.tile{padding:22px 14px}.tile b{font-size:38px;line-height:1.1}
+.bars i{border-radius:99px}.m12 i{border-radius:8px 8px 0 0}.prog{height:12px}
+.quote{border:1px solid var(--line);border-left:6px solid var(--acc);background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px 26px;font:italic 500 21px/1.55 Fraunces,Georgia,serif;margin:16px 0}
+.quote:hover{transform:none;box-shadow:var(--sh)}
+.form{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px;max-width:760px;margin:0 0 22px}
+.pick{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px}
+.li{padding:14px 18px;border-radius:18px;box-shadow:none}
+.lh{font:600 24px Fraunces,Georgia,serif;margin:26px 0 12px}
+.dgrid{gap:34px}.dgrid .cover{box-shadow:0 14px 30px rgba(90,60,30,.2)}
+.mnu a{border-radius:18px;padding:16px 18px}
+.tag{padding:3px 12px}
+footer{padding:26px 16px 40px}
+@media (max-width:680px){
+.grid{gap:12px;grid-template-columns:repeat(2,1fr)}
+.form{padding:18px}.quote{padding:18px 20px;font-size:19px}.tile b{font-size:30px}
+}
 </style>
 </head>
 <body data-v="ana"><div class="ban own">Yönetici görünümü</div>
@@ -676,8 +712,8 @@ function endPost(){edi=null;$("dtitle").value="";$("dtags").value="";["dloc","dw
 function editPost(i){const e=diary[i];if(!e)return;edi=i;$("dtitle").value=e.ti||"";$("dtags").value=(e.tg||[]).join(", ");$("dloc").value=e.loc||"";$("dweather").value=e.weather||"";$("dticket").value=e.ticket||"";$("dtplace").value=e.tplace||"";$("dtime").value=e.etime||"";$("dmusic").value=e.music||"";$("dartist").value=e.artist||"";$("dquote").value=e.quote||"";$("dpv").checked=!!e.p;mood=e.m;[...$("moods").children].forEach(b=>b.classList.toggle("on",b.textContent==e.m));ds.load(e);$("dsave").textContent="Değişiklikleri kaydet";$("dcx").hidden=false;$("dhd").textContent="Yazıyı düzenle";$("ddt").value=edate(e);if(location.hash!="#gunluk")location.hash="gunluk";setTimeout(()=>$("dhd").scrollIntoView({behavior:"smooth"}),80)}
 $("dcx").onclick=endPost;
 $("dsave").onclick=()=>{if(!ds.has())return;const dtv=$("ddt").value||iso(),o={p:$("dpv").checked,m:mood,ti:$("dtitle").value,tg:$("dtags").value.split(",").map(t=>t.trim().replace(/^#/,"")).filter(Boolean),loc:$("dloc").value.trim(),weather:$("dweather").value.trim(),ticket:$("dticket").value.trim(),tplace:$("dtplace").value.trim(),etime:$("dtime").value.trim(),music:$("dmusic").value.trim(),artist:$("dartist").value.trim(),quote:$("dquote").value.trim(),x:ds.text(),h:ds.snap()};if(edi!=null&&diary[edi]){const old=diary[edi];diary[edi]={...old,...o,dt:dtv,d:+dtv.slice(8),v:[...(old.v||[]),...ds.vids()]}}else diary.unshift({...o,dt:dtv,d:+dtv.slice(8),v:ds.vids()});endPost();ents();save()};
-$("nav").innerHTML=V.filter(x=>x[2]).slice(0,4).map(([i,l])=>`<a href="#${i}" data-i="${i}">${l}</a>`).join("")+`<a href="#menu" data-i="menu">Daha</a>`;
-$("bar").innerHTML=V.filter(x=>x[2]).slice(0,4).map(([i,l,e])=>`<a href="#${i}" data-i="${i}"><b>${e}</b>${l}</a>`).join("")+`<a href="#menu" data-i="menu"><b>☰</b>Daha</a>`;
+$("nav").innerHTML=V.map(([i,l])=>`<a href="#${i}" data-i="${i}">${l}</a>`).join("");
+{const EM={duvar:"📷",liste:"📝",istek:"🎁",alinti:"💬",istat:"📊",yilsonu:"🏆",ekle:"➕",yedek:"💾"};$("bar").innerHTML=V.map(([i,l,e])=>`<a href="#${i}" data-i="${i}"><b>${e||EM[i]||"•"}</b>${l}</a>`).join("")}
 function route(){let v=location.hash.slice(1),sec,m=v.match(/^(kitap|film|blog)-(\d+)$/);
 if(m&&(m[1]=="blog"?diary[+m[2]]&&(OWNER||!diary[+m[2]].p):D[m[1]][+m[2]])){sec="detay";v=m[1]=="blog"?"gunluk":m[1];m[1]=="blog"?post(+m[2]):detay(m[1],+m[2])}else{if(!V.some(x=>x[0]==v)&&v!="menu")v="ana";sec=v}
 document.body.dataset.v=v;document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==sec));
@@ -840,6 +876,7 @@ home();lst("kitap");lst("film");wish();alin();ents();route();
 let raf=0;const run=()=>{raf=0;document.querySelectorAll(".paper.fx[data-w]").forEach(fit)};const sched=()=>{if(!raf)raf=requestAnimationFrame(run)};
 new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});addEventListener("resize",sched);addEventListener("load",sched);sched()})();
 </script>
+<script>addEventListener("hashchange",()=>setTimeout(()=>{const a=document.querySelector("#bar a.on");if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})},80));</script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>

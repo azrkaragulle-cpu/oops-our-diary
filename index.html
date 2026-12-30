@@ -352,20 +352,43 @@ main{padding:6px 16px 96px}
 .polar [hidden]{display:none!important}
 .hero{justify-content:center;gap:clamp(24px,8vw,120px)}
 @media (max-width:680px){.hero{justify-content:space-between;gap:12px}}
+
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+header nav{max-width:none;margin:0;padding:0;justify-content:center;justify-self:center}
+#emb{justify-self:end}
+.toprow{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start;margin:6px 0 10px}
+.toprow .hero{margin:0}
+.toprow .cal{padding:22px}.toprow .cal h3{font-size:20px;margin-bottom:12px}
+.toprow .days{gap:4px;font-size:14px}.toprow .days span{padding:8px 0;border-radius:10px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 14px}
+#ana .sh h2{margin:0!important}
+.sh a{font:700 15px Nunito,sans-serif;color:#A06B3A;text-decoration:none}.sh a:hover{text-decoration:underline}
+#sonb{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+#son{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+@media (max-width:900px){.toprow{grid-template-columns:1fr}}
+@media (max-width:680px){
+header{grid-template-columns:1fr auto}header nav{display:none}
+.sh{margin:24px 0 12px}
+#sonb{grid-template-columns:1fr;gap:14px}#son{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+header{grid-template-columns:auto 1fr auto}
+header h1{white-space:nowrap}
+#sonb{grid-template-columns:repeat(2,1fr)}
+@media (max-width:680px){header{grid-template-columns:1fr auto}#sonb{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-v="ana"><div class="ban own">Yönetici görünümü</div>
-<header><a class="brand" href="#ana"><img class="logo" src="logo.png" alt=""><span><h1>Oops, Our Diary!</h1><p>A. Karagülle</p></span></a><button id="emb" aria-label="Yönetici girişi" title="Yönetici">🔒</button><div id="pw" hidden><input id="pwi" type="password" placeholder="Şifre" aria-label="Şifre" autocomplete="current-password"><button class="btn sm" id="pwb">Giriş</button><div class="meta" id="pwm"></div></div></header>
-<nav id="nav"></nav>
+<header><a class="brand" href="#ana"><img class="logo" src="logo.png" alt=""><span><h1>Oops, Our Diary!</h1><p>A. Karagülle</p></span></a><nav id="nav"></nav><button id="emb" aria-label="Yönetici girişi" title="Yönetici">🔒</button><div id="pw" hidden><input id="pwi" type="password" placeholder="Şifre" aria-label="Şifre" autocomplete="current-password"><button class="btn sm" id="pwb">Giriş</button><div class="meta" id="pwm"></div></div></header>
 <main>
 <section id="ana">
-  <div class="hero"><div class="hero-t"><div class="cap">Biz <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div id="cnt"></div><label class="own sdl">Kavuşma tarihi<input type="date" id="sd" aria-label="Kavuşma tarihi"></label></div><label class="polar" id="polar"><img id="usimg" alt="" hidden><span id="usph">♡</span><input type="file" id="usf" accept="image/*" hidden></label></div>
+  <div class="toprow"><div class="hero"><div class="hero-t"><div class="cap">Biz <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div id="cnt"></div><label class="own sdl">Kavuşma tarihi<input type="date" id="sd" aria-label="Kavuşma tarihi"></label></div><label class="polar" id="polar"><img id="usimg" alt="" hidden><span id="usph">♡</span><input type="file" id="usf" accept="image/*" hidden></label></div><div class="cal"><h3><button type="button" id="cpv" aria-label="Önceki ay">‹</button><span id="cmt"></span><button type="button" id="cnx" aria-label="Sonraki ay">›</button></h3><div class="days" id="days"></div></div></div>
+  <div class="sh"><h2 style="color:var(--g)">Son yazılar</h2><a href="#gunluk">Tümü</a></div><div class="grid" id="sonb"></div><div class="sh"><h2 style="color:var(--b)">Birlikte okuduklarımız</h2><a href="#kitap">Tümü</a></div><div class="grid" id="son"></div><div style="height:26px"></div>
   <div class="card" style="margin-bottom:16px"><h3 style="color:var(--b)">Okuma hedefim</h3><div class="prog"><i id="pg"></i></div><div class="meta"><span id="pt"></span> · hedef: <input class="own" id="goal" type="number" min="1" value="24" style="width:70px;display:inline;padding:2px 8px" aria-label="Yıllık kitap hedefi"><span id="gtxt"></span> kitap</div></div>
   <div class="card" id="seri" style="margin-bottom:16px"></div>
   <div class="card" id="qbox" style="margin-bottom:16px"></div>
   <div class="row" style="margin-bottom:18px"><div class="card"><h3>Ayın kitabı</h3><div id="fk" style="margin-top:10px"></div></div><div class="card"><h3 style="color:var(--f)">Ayın filmi</h3><div id="ff" style="margin-top:10px"></div></div></div>
-  <h2 style="margin:22px 0 12px;color:var(--b)">Son yorumlar</h2><div class="grid" id="son"></div>
-  <h2 style="margin:26px 0 12px;color:var(--g)">Blogdan</h2><div class="grid" id="sonb"></div>
+  
+  
   <div class="pick"><button class="btn" id="rnd">Bana bir şey öner</button><div id="rndout" style="margin-top:12px" class="meta"></div></div>
 </section>
 <section id="kitap"><div class="band"><h2>Kitaplar</h2></div><div class="tools"><input id="qk" placeholder="Kitap ya da yazar ara" aria-label="Kitap ara"><select id="sk" style="width:auto" aria-label="Sırala"><option value="n">Yeniden eskiye</option><option value="s">Puana göre</option><option value="a">A–Z</option></select><button class="chip" id="lk">💞 Sevgilimle okuduklarım</button><div class="chips" id="ck"></div></div><div class="grid" id="gk"></div></section>
@@ -373,7 +396,7 @@ main{padding:6px 16px 96px}
 <section id="gunluk">
   <div class="band"><h2>Blog</h2></div><div class="bunt" aria-hidden="true"></div>
   <div class="cols">
-    <div><div class="cal"><h3><button type="button" id="cpv" aria-label="Önceki ay">‹</button><span id="cmt"></span><button type="button" id="cnx" aria-label="Sonraki ay">›</button></h3><div class="days" id="days"></div></div><div class="tb"><h4>Etiketlere göre</h4><div class="chips" id="tagf"></div></div></div>
+    <div><div class="tb"><h4>Etiketlere göre</h4><div class="chips" id="tagf"></div></div></div>
     <div>
       <div class="own"><h3 id="dhd" style="color:var(--acc);margin-bottom:8px">Yeni yazı</h3><div class="row"><input id="dtitle" placeholder="Yazının başlığı" aria-label="Başlık"><input id="dtags" placeholder="Etiketler: yaz, aile" aria-label="Etiketler"><input id="ddt" type="date" aria-label="Yazı tarihi"></div><div class="tb" style="margin-top:10px"><h4>Ruh hali</h4><div class="moods" id="moods"></div></div><div class="blog-extra own"><h4>✉️ Anı detayları <small>(isteğe bağlı)</small></h4><div class="row"><input id="dloc" placeholder="📍 Konum / şehir" aria-label="Konum"><input id="dweather" placeholder="☁️ Hava durumu" aria-label="Hava durumu"></div><div class="row"><input id="dticket" placeholder="🎟️ Bilet / etkinlik adı" aria-label="Bilet veya etkinlik adı"><input id="dtplace" placeholder="Etkinlik yeri" aria-label="Etkinlik yeri"></div><div class="row"><input id="dtime" placeholder="Saat / küçük not (örn. 19:30 · İkimiz)" aria-label="Etkinlik saati"></div><div class="row"><input id="dmusic" placeholder="🎵 Şarkı adı" aria-label="Şarkı adı"><input id="dartist" placeholder="Sanatçı" aria-label="Sanatçı"></div><div class="row"><input id="dquote" placeholder="♡ Anıya eşlik eden kısa söz" aria-label="Anı sözü"></div></div><div id="dst"></div><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="dpv" style="width:auto"> Sadece ben göreyim (yayına girmez)</label><p><button class="btn" id="dsave">Yazıyı yayınla</button> <button class="btn soft" id="dcx" type="button" hidden>Vazgeç</button></p></div><div id="entries"></div>
     </div>
@@ -653,7 +676,7 @@ function endPost(){edi=null;$("dtitle").value="";$("dtags").value="";["dloc","dw
 function editPost(i){const e=diary[i];if(!e)return;edi=i;$("dtitle").value=e.ti||"";$("dtags").value=(e.tg||[]).join(", ");$("dloc").value=e.loc||"";$("dweather").value=e.weather||"";$("dticket").value=e.ticket||"";$("dtplace").value=e.tplace||"";$("dtime").value=e.etime||"";$("dmusic").value=e.music||"";$("dartist").value=e.artist||"";$("dquote").value=e.quote||"";$("dpv").checked=!!e.p;mood=e.m;[...$("moods").children].forEach(b=>b.classList.toggle("on",b.textContent==e.m));ds.load(e);$("dsave").textContent="Değişiklikleri kaydet";$("dcx").hidden=false;$("dhd").textContent="Yazıyı düzenle";$("ddt").value=edate(e);if(location.hash!="#gunluk")location.hash="gunluk";setTimeout(()=>$("dhd").scrollIntoView({behavior:"smooth"}),80)}
 $("dcx").onclick=endPost;
 $("dsave").onclick=()=>{if(!ds.has())return;const dtv=$("ddt").value||iso(),o={p:$("dpv").checked,m:mood,ti:$("dtitle").value,tg:$("dtags").value.split(",").map(t=>t.trim().replace(/^#/,"")).filter(Boolean),loc:$("dloc").value.trim(),weather:$("dweather").value.trim(),ticket:$("dticket").value.trim(),tplace:$("dtplace").value.trim(),etime:$("dtime").value.trim(),music:$("dmusic").value.trim(),artist:$("dartist").value.trim(),quote:$("dquote").value.trim(),x:ds.text(),h:ds.snap()};if(edi!=null&&diary[edi]){const old=diary[edi];diary[edi]={...old,...o,dt:dtv,d:+dtv.slice(8),v:[...(old.v||[]),...ds.vids()]}}else diary.unshift({...o,dt:dtv,d:+dtv.slice(8),v:ds.vids()});endPost();ents();save()};
-$("nav").innerHTML=V.map(([i,l])=>`<a href="#${i}" data-i="${i}">${l}</a>`).join("");
+$("nav").innerHTML=V.filter(x=>x[2]).slice(0,4).map(([i,l])=>`<a href="#${i}" data-i="${i}">${l}</a>`).join("")+`<a href="#menu" data-i="menu">Daha</a>`;
 $("bar").innerHTML=V.filter(x=>x[2]).slice(0,4).map(([i,l,e])=>`<a href="#${i}" data-i="${i}"><b>${e}</b>${l}</a>`).join("")+`<a href="#menu" data-i="menu"><b>☰</b>Daha</a>`;
 function route(){let v=location.hash.slice(1),sec,m=v.match(/^(kitap|film|blog)-(\d+)$/);
 if(m&&(m[1]=="blog"?diary[+m[2]]&&(OWNER||!diary[+m[2]].p):D[m[1]][+m[2]])){sec="detay";v=m[1]=="blog"?"gunluk":m[1];m[1]=="blog"?post(+m[2]):detay(m[1],+m[2])}else{if(!V.some(x=>x[0]==v)&&v!="menu")v="ana";sec=v}
